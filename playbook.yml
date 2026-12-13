@@ -1,0 +1,28 @@
+---
+- name: Harden Linux Server
+  hosts: linux_servers
+  become: yes
+  tasks:
+    - name: Ensure auditd is installed (Security logging)
+      apt:
+        name: auditd
+        state: present
+        update_cache: yes
+
+    - name: Enforce strict password policies (PAM)
+      lineinfile:
+        path: /etc/security/pwquality.conf
+        regexp: '^minlen'
+        line: 'minlen = 12'
+        create: yes
+
+    - name: Disable SSH Root Login
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^PermitRootLogin'
+        line: 'PermitRootLogin no'
+
+    - name: Ensure UFW (Firewall) is installed
+      apt:
+        name: ufw
+        state: present

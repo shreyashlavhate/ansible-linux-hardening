@@ -1,0 +1,8 @@
+version: '3'
+services:
+  target-server:
+    image: ubuntu:22.04
+    container_name: hardened-server
+    command: /bin/bash -c "while true; do sleep 3600; done" # Keeps container running
+    ports:
+      - "2222:22" # Maps SSH to local port 2222
